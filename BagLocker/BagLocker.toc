@@ -2,7 +2,7 @@
 ## Title: BagLocker
 ## Notes: Trava itens para evitar vendas acidentais
 ## Notes-enUS: Lock items to avoid accidental sales
-## Version: 0.1.0
+## Version: 1.0.0
 ## IconTexture: Interface\Icons\INV_Misc_Gear_01
 ## SavedVariables: BagLockerDB
 
