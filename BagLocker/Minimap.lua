@@ -8,11 +8,11 @@ tinsert(ns.onLogin, function()
     b:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
 
     local icon = b:CreateTexture(nil, "BACKGROUND")
-    icon:SetTexture("Interface\\BagLocker\\assets\\BagLockerIcon.png")
+    icon:SetTexture("Interface\\AddOns\\BagLocker\\assets\\BagLockerIcon.png")
     icon:SetSize(20, 20)
     icon:SetPoint("CENTER")
     local border = b:CreateTexture(nil, "OVERLAY")
-    border:SetTexture("Interface\\Addons\\MiniMap-TrackingBorder")
+    border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
     border:SetSize(53, 53)
     border:SetPoint("TOPLEFT")
 
