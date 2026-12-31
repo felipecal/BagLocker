@@ -127,6 +127,7 @@ local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("MERCHANT_SHOW")
 events:RegisterEvent("MERCHANT_CLOSED")
+events:RegisterEvent("DELETE_ITEM_CONFIRM")
 events:SetScript("OnEvent", function(_, event)
     if event == "PLAYER_LOGIN" then
         BagLockerDB = BagLockerDB or {}
@@ -138,6 +139,35 @@ events:SetScript("OnEvent", function(_, event)
                 C_Timer.After(0.5, BuyBackLocked)
             end)
         end
+events:SetScript("OnEvent", function(_, event)
+    if event == "PLAYER_LOGIN" then
+        BagLockerDB = BagLockerDB or {}
+        BagLockerDB.items = BagLockerDB.items or {}
+        HookBags()
+        for _, init in ipairs(ns.onLogin) do init() end
+        if C_MerchantFrame and C_MerchantFrame.SellAllJunkItems then
+            hooksecurefunc(C_MerchantFrame, "SellAllJunkItems", function()
+                C_Timer.After(0.5, BuyBackLocked)
+            end)
+        end
+    elseif event == "DELETE_ITEM_CONFIRM" then
+        local kind, id = GetCursorInfo()
+        if kind == "item" and IsLocked(id) then
+            ClearCursor()
+            C_Timer.After(0, function()
+                StaticPopup_Hide("DELETE_ITEM")
+                StaticPopup_Hide("DELETE_GOOD_ITEM")
+                StaticPopup_Hide("DELETE_QUEST_ITEM")
+                StaticPopup_Hide("DELETE_GOOD_QUEST_ITEM")
+            end)
+            Say(ns.T("nodelete"))
+        end
+    else
+        atMerchant = event == "MERCHANT_SHOW"
+        if atMerchant then CoverJunkButton() end
+        C_Timer.After(0, RefreshAll)
+    end
+end)
     else
         atMerchant = event == "MERCHANT_SHOW"
         if atMerchant then CoverJunkButton() end
