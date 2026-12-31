@@ -10,6 +10,7 @@ local texts = {
         settings = "Configurações", ok = "Entendido",
         language = "Idioma", help = "Ver explicação",
         mini = "Clique: configurações\nArraste: mover",
+        nodelete = "Item travado: destrave antes de jogar fora.",
     },
     enUS = {
         locked = "locked", unlocked = "unlocked",
@@ -19,6 +20,7 @@ local texts = {
         settings = "Settings", ok = "Got it",
         language = "Language", help = "Show tutorial",
         mini = "Click: settings\nDrag: move",
+        nodelete = "Locked item: unlock it before destroying.",
     },
 }
 
