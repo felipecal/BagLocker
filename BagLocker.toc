@@ -1,0 +1,12 @@
+## Interface: 120105, 16001
+## Title: BagLocker
+## Notes: Trava itens para evitar vendas acidentais
+## Notes-enUS: Lock items to avoid accidental sales
+## Version: 0.3.0
+## IconTexture: Interface\Icons\INV_Misc_Gear_01
+## SavedVariables: BagLockerDB
+
+Locales.lua
+Core.lua
+Windows.lua
+Minimap.lua
