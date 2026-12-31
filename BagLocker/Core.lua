@@ -3,15 +3,20 @@ local _, ns = ...
 local atMerchant = false
 local hookedButtons, hookedFrames, coverDone = {}, {}, false
 local RefreshAll
+local bagnonButtons = {}
 
-local function Say(msg) print("|cff33ff99BagLocker:|r " .. msg) end
+local function BagOf(button)
+    return button.GetBag and button:GetBag() or button:GetBagID()
+end
+
+local function Say(msg) print("|cffc4864aBagLocker:|r " .. msg) end
 
 local function IsLocked(itemID)
     return itemID ~= nil and BagLockerDB.items[itemID] == true
 end
 
 local function Toggle(button)
-    local info = C_Container.GetContainerItemInfo(button:GetBagID(), button:GetID())
+    local info = C_Container.GetContainerItemInfo(BagOf(button), button:GetID())
     if not info then return end
     local id = info.itemID
     BagLockerDB.items[id] = not IsLocked(id) or nil
@@ -38,7 +43,7 @@ local function GetOverlay(button)
     o:SetScript("OnClick", function(_, mouse) OnAltClick(button, mouse) end)
     o:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:SetBagItem(button:GetBagID(), button:GetID())
+        GameTooltip:SetBagItem(BagOf(button), button:GetID())
         GameTooltip:AddLine(ns.T("tip"), 1, 0.82, 0)
         GameTooltip:Show()
     end)
@@ -48,6 +53,14 @@ local function GetOverlay(button)
     return o
 end
 
+local function MarkButton(button)
+    local cached = button.IsCached and button:IsCached()
+    local id = not cached and C_Container.GetContainerItemID(BagOf(button), button:GetID())
+    local o = GetOverlay(button)
+    o:SetShown(IsLocked(id))
+    o:EnableMouse(atMerchant)
+end
+
 local function RefreshFrame(frame)
     if not frame:IsShown() then return end
     for _, button in frame:EnumerateValidItems() do
@@ -55,15 +68,13 @@ local function RefreshFrame(frame)
             hookedButtons[button] = true
             button:HookScript("OnClick", OnAltClick)
         end
-        local id = C_Container.GetContainerItemID(button:GetBagID(), button:GetID())
-        local o = GetOverlay(button)
-        o:SetShown(IsLocked(id))
-        o:EnableMouse(atMerchant)
+        MarkButton(button)
     end
 end
 
 function RefreshAll()
     for frame in pairs(hookedFrames) do RefreshFrame(frame) end
+    for button in pairs(bagnonButtons) do MarkButton(button) end
 end
 
 local function HookBags()
@@ -73,6 +84,15 @@ local function HookBags()
         hookedFrames[frame] = true
         hooksecurefunc(frame, "UpdateItems", RefreshFrame)
     end
+end
+
+local function HookBagnon()
+    if not (Bagnon and Bagnon.ContainerItem) then return end
+    hooksecurefunc(Bagnon.ContainerItem, "Update", function(button)
+        bagnonButtons[button] = true
+        MarkButton(button)
+    end)
+    hooksecurefunc(Bagnon.ContainerItem, "PostClick", OnAltClick)
 end
 
 local function BagIgnored(bag)
@@ -133,17 +153,7 @@ events:SetScript("OnEvent", function(_, event)
         BagLockerDB = BagLockerDB or {}
         BagLockerDB.items = BagLockerDB.items or {}
         HookBags()
-        for _, init in ipairs(ns.onLogin) do init() end
-        if C_MerchantFrame and C_MerchantFrame.SellAllJunkItems then
-            hooksecurefunc(C_MerchantFrame, "SellAllJunkItems", function()
-                C_Timer.After(0.5, BuyBackLocked)
-            end)
-        end
-events:SetScript("OnEvent", function(_, event)
-    if event == "PLAYER_LOGIN" then
-        BagLockerDB = BagLockerDB or {}
-        BagLockerDB.items = BagLockerDB.items or {}
-        HookBags()
+        HookBagnon()
         for _, init in ipairs(ns.onLogin) do init() end
         if C_MerchantFrame and C_MerchantFrame.SellAllJunkItems then
             hooksecurefunc(C_MerchantFrame, "SellAllJunkItems", function()
@@ -162,12 +172,6 @@ events:SetScript("OnEvent", function(_, event)
             end)
             Say(ns.T("nodelete"))
         end
-    else
-        atMerchant = event == "MERCHANT_SHOW"
-        if atMerchant then CoverJunkButton() end
-        C_Timer.After(0, RefreshAll)
-    end
-end)
     else
         atMerchant = event == "MERCHANT_SHOW"
         if atMerchant then CoverJunkButton() end
