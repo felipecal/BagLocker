@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.png" width="200" alt="Pixel art backpack with a golden padlock"></p>
+<p align="center"><img src="assets/BagLocker.png" width="200" alt="Pixel art backpack with a golden padlock"></p>
 
 # BagLocker
 
