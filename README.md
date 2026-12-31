@@ -9,9 +9,6 @@
   <a href="https://www.curseforge.com/wow/addons/baglocker">
     <img src="https://img.shields.io/curseforge/dt/1923610?style=flat&label=Downloads&color=D97706&logo=curseforge&logoColor=white" alt="CurseForge Downloads">
   </a>
-  <a href="https://www.curseforge.com/wow/addons/baglocker">
-    <img src="https://img.shields.io/curseforge/game-versions/1923610?style=flat&label=WoW&color=1F2937" alt="Supported WoW Versions">
-  </a>
 </p>
 
 
