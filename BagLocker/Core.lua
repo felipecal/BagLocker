@@ -31,7 +31,7 @@ local function GetOverlay(button)
     o:RegisterForClicks("AnyUp")
 
     local icon = o:CreateTexture(nil, "OVERLAY")
-    icon:SetTexture("Interface\\PetBattles\\PetBattle-LockIcon")
+    icon:SetTexture("Interface\\Buttons\\LockButton-Locked-Up")
     icon:SetSize(18, 18)
     icon:SetPoint("TOPRIGHT", 2, 2)
 
